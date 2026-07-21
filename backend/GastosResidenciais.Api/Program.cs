@@ -5,7 +5,15 @@ var builder = WebApplication.CreateBuilder(args);
 
 // ---- Serviços -------------------------------------------------------------
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        // Faz o JSON tratar enums (como TipoTransacao) como texto
+        // ("Despesa"/"Receita") em vez de número, tanto ao receber
+        // quanto ao devolver dados — é assim que o front-end espera.
+        options.JsonSerializerOptions.Converters.Add(
+            new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
