@@ -51,7 +51,11 @@ export function TotaisPanel({ versao }: TotaisPanelProps) {
           )}
           {totais.pessoas.map((p) => (
             <tr key={p.pessoaId}>
-              <td>{p.pessoaNome}</td>
+              <td>
+                {p.pessoaNome}
+                <br />
+                <span className="id-cadastro">ID: {p.pessoaId}</span>
+              </td>
               <td className="valor-positivo">{formatoMoeda.format(p.totalReceitas)}</td>
               <td className="valor-negativo">{formatoMoeda.format(p.totalDespesas)}</td>
               <td className={p.saldo >= 0 ? "valor-positivo" : "valor-negativo"}>
